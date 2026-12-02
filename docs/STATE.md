@@ -12,6 +12,20 @@
 | 下一提交阈值 | ≤ **294,181**（比 LB 再降 1,000 才提交；当前差 271） |
 | 提交配额 | 100 次/天，今日已用 7 次 |
 
+## 团队成员
+
+| 成员 | 角色 | 权限 | 备注 |
+|---|---|---|---|
+| `@lucky-money-account` | 维护者 / 服务器运维 / 提交 | admin | 本会话 lead；PR 自批授权（2026-12-02） |
+| `@Qiulin087` | 实验目录 owner（`experiments/`） | write | 认领 `ready` 任务；PR 自动审批已配置 |
+| `@小九`（Muse agent） | 新入队：本地实验 / 推分支 / 开 PR | 待接入 | 需要维护者安装并授权 Muse GitHub App，或邀请其 GitHub 账号为 collaborator（write） |
+
+> 小九的接入方式（二选一）：
+> 1. **Muse GitHub App**：由仓库 owner 在浏览器完成安装/授权（Settings → Applications → Muse → Configure → 选择 `Kaggle-santa-2026`），权限最小集合：Contents R/W、Pull requests R/W、Issues R/W（不要给 admin）。
+> 2. **Collaborator**：把 小九 的 GitHub 账号加到仓库（write 权限），用其自身 token 推送分支、开 PR。
+>
+> 接入后告知维护者其 GitHub login（或 app bot login，如 `muse[bot]`），以扩展自动审批规则。
+
 ## 正在跑 / 排队（服务器 20 vCPU，仅 lead 运维）
 
 | 任务 | 状态 | 预计完成 |

@@ -2,6 +2,12 @@
 
 > 目标：任何 agent（本地探索、服务器运维、评审）在**不读聊天记录**的情况下，能知道现在该做什么、怎么做、做完怎么交接。
 
+## 新成员接入（2026-12-02：小九 / Muse agent）
+
+- 新 agent 入队先读 `STATE.md` 的「团队成员」表，确认自己的权限范围
+- 需要直接推分支/开 PR 的 agent：由维护者安装对应的 GitHub App 或邀请为 collaborator（write）
+- 接入后把 login 告诉维护者，加入 `.github/workflows/auto-approve-qiulin.yml` 的自动审批名单
+
 ## 会话启动清单（按顺序）
 
 1. 读 [`STATE.md`](STATE.md) —— 当前最佳、正在跑的任务、待办队列（带时间戳）
