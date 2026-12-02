@@ -1,0 +1,23 @@
+{
+  "task": "exp-lns10",
+  "solver": "experiments/lns10/lns10_solver.py",
+  "changed": [
+    "MITM 树计划 t = (f1 op f2) op (f3 op f4)，叶子取自常驻自由层",
+    "MITM_MIN 门控 / MITM_MAX=3"
+  ],
+  "base_total": 294901,
+  "raw_total": null,
+  "merged_total": null,
+  "scored50_delta_pct": null,
+  "practice_delta_pct": null,
+  "wins": null,
+  "invalid": 0,
+  "runtime_s": 772,
+  "gate_passed": false,
+  "conclusion": "尾部分布假设证伪（最贵十分位仅占目标阶段 9.6%）；深度≤2 零收益，深度 3 合并仅 −7；全量未跑完（预算耗尽），不晋级",
+  "negative": [
+    "MITM 深搜",
+    "贵的 10% 目标假设"
+  ],
+  "submission": ""
+}
