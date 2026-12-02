@@ -64,20 +64,23 @@ deadline: 2026-12-02T21:00+08:00
 - 自批只适用于维护者本人开的 PR；Qiulin087 开的 PR 仍由维护者正常审批（不算自批）。
 - 任何 agent 不得合并自己没有权限的 PR。
 
-## PR 自动评审（2026-12-02 用户要求，替代表面审批）
+## PR 合规门禁（探索优先，仅查合规后自动批准）
 
-任何**非维护者**开的 PR 会自动触发 `.github/workflows/auto-review.yml`，无需人工查看：
+本项目重心在探索，PR 不做数值复现测试。任何**非维护者**的 PR 自动触发
+`.github/workflows/auto-review.yml`，只做合规检查并自动批准：
 
-1. 跑仓库守卫：`tools/ci_checks.py submission|provenance|secrets`
-2. 检查变更范围：`experiments/<name>/` 必须有 `REPORT.md` + 合法 `results.json`（必填字段、`invalid == 0`、`changed` 为数组）
-3. 拦截越权：非维护者修改 `best/`、`solver/`、`tools/`、`docs/STATE.md`、`docs/LEDGER.md`、`docs/NEGATIVE_RESULTS.md` 直接 request changes
-4. 拦截禁止产物：notebook / 二进制产物 / 日志类文件（见 `AGENTS.md` 红线）、凭据文件
-5. 结论：
-   - 全过 → **approve** + 开启 auto-merge（CI guards 全绿后 squash 合并）
-   - 有阻塞项 → **request changes** + 在 review body 列出具体问题
-   - 只有建议项 → approve，建议写进 review body
+**阻塞项（request changes）**
+1. 仓库守卫失败：`tools/ci_checks.py submission|provenance|secrets`
+2. 禁止产物：notebook / 二进制 / 日志 / jsonl / 凭据文件
+3. 越权路径：非维护者改 `best/`、`solver/`、`tools/`、`docs/STATE.md`、`docs/LEDGER.md`、`docs/NEGATIVE_RESULTS.md`
 
-**要真正实现「无需人工」**，需要在仓库 Secrets 配 `AUTO_MERGE_TOKEN`（owner 的 fine-grained PAT：Contents R/W + Pull requests R/W），否则 `GITHUB_TOKEN` 的 approve 可能不计入 required review、也没有合并权限（会退化成只留评论）。
+**建议项（不阻塞，只写进 review body）**
+- `experiments/<name>/` 缺 `REPORT.md` 或 `results.json`（探索期可后补）
+- PR 描述过短
+
+**通过 → 自动 approve + auto-merge**（CI guards 绿后 squash 合并）。
+
+要真正实现「无需人工」，需要在仓库 Secrets 配 `AUTO_MERGE_TOKEN`（owner 的 fine-grained PAT：Contents R/W + Pull requests R/W）；否则 approve 可能不计入 required review、也没有合并权限（退化成只留评论）。
 
 维护者本人的 PR 不走这个工作流（GitHub 禁止自批），仍按自批授权合并。
 

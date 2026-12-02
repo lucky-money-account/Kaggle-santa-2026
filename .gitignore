@@ -33,3 +33,8 @@ kaggle.json
 *.pem
 *.key
 *_ssh/
+
+# auto-review artifacts
+review_body.md
+verdict.txt
+review_timing.log

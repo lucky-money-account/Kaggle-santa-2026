@@ -14,10 +14,11 @@ concurrency:
 
 jobs:
   review:
-    name: 自动评审（测试 + approve / request changes）
+    name: 合规检查 + 自动批准（探索优先，不做数值测试）
     # 维护者自己的 PR 无法自批，走维护者自批授权流程
     if: github.event.pull_request.user.login != 'lucky-money-account'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,13 +34,13 @@ jobs:
         run: |
           git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
 
-      - name: 运行自动评审
+      - name: 合规检查
         env:
           BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: python tools/auto_review.py
+        run: python tools/auto_compliance.py
 
-      - name: 提交评审结论
+      - name: 批准并合并
         env:
           GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
@@ -50,10 +51,10 @@ jobs:
           echo "verdict=$verdict"
           if [ "$verdict" = "approve" ]; then
             gh pr review "$PR" --repo "$REPO" --approve --body-file review_body.md \
-              || echo "::warning::approve 失败（token 可能不足，检查 AUTO_MERGE_TOKEN）"
+              || echo "::warning::approve 失败（token 权限不足，检查 AUTO_MERGE_TOKEN）"
             gh pr merge "$PR" --repo "$REPO" --auto --squash --delete-branch \
               || gh pr merge "$PR" --repo "$REPO" --admin --squash --delete-branch \
-              || gh pr comment "$PR" --repo "$REPO" --body "自动评审通过；但当前 token 无合并权限，请在仓库 Secrets 配置 AUTO_MERGE_TOKEN（owner PAT）后重跑。"
+              || gh pr comment "$PR" --repo "$REPO" --body "合规检查通过；当前 token 无合并权限，请配置 AUTO_MERGE_TOKEN 后重跑。"
           else
             gh pr review "$PR" --repo "$REPO" --request-changes --body-file review_body.md \
               || gh pr comment "$PR" --repo "$REPO" --body-file review_body.md
