@@ -111,3 +111,9 @@ deadline: 2026-12-02T21:00+08:00
 2. `docs/NEGATIVE_RESULTS.md`
 3. 自己的任务 issue（YAML + 验收标准）
 4. 上一个 agent 的 `results.json`
+
+## 独立复验（2026-12-02 起，issue #16 落地）
+
+- 每次更新 `best/` 的 PR，必须附一次**独立复验**结果：用 `tools/verify_submission.py`（独立实现，不 import `solver.simulate`）对新的 `best/submission_best.csv` 全量复验，把输出的 `rows / invalid / total / md5` 写进 PR 描述。
+- 复验不通过（`invalid > 0`，或 total / md5 与 PR 宣称不一致）不得合并。
+- 复验记录留档在 `experiments/verify/RESULTS.md`；常设复验岗见 issue #16。
