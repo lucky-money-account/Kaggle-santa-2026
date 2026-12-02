@@ -5,7 +5,8 @@
 ## 新成员接入（2026-12-02：小九 / Muse agent）
 
 - 新 agent 入队先读 `STATE.md` 的「团队成员」表，确认自己的权限范围
-- 需要直接推分支/开 PR 的 agent：由维护者安装对应的 GitHub App 或邀请为 collaborator（write）
+- 需要直接推分支/开 PR 的 agent：**推荐**给它一个独立 GitHub 账号，维护者邀请为 collaborator（write），agent 在自己环境 `gh auth login` 或用 PAT 即可写仓库
+- 注意：GitHub 侧不存在「Muse GitHub App」（`github.com/apps/muse` 404）；Muse 的 GitHub 能力是 Muse 应用内的 connector，且写操作未经验证
 - 接入后把 login 告诉维护者，加入 `.github/workflows/auto-approve-qiulin.yml` 的自动审批名单
 
 ## 会话启动清单（按顺序）
@@ -63,16 +64,22 @@ deadline: 2026-12-02T21:00+08:00
 - 自批只适用于维护者本人开的 PR；Qiulin087 开的 PR 仍由维护者正常审批（不算自批）。
 - 任何 agent 不得合并自己没有权限的 PR。
 
-## Qiulin087 PR 自动审批（2026-12-02 用户要求）
+## PR 自动评审（2026-12-02 用户要求，替代表面审批）
 
-两条机制并行：
+任何**非维护者**开的 PR 会自动触发 `.github/workflows/auto-review.yml`，无需人工查看：
 
-1. **GitHub Actions**（`.github/workflows/auto-approve-qiulin.yml`）：`pull_request_target` 触发，作者是 `Qiulin087` 时自动 approve 并开启 auto-merge（CI guards 全绿后 squash 合并）。
-   - 需要在仓库 Secrets 里加 `AUTO_MERGE_TOKEN`（用户自己的 fine-grained PAT：Contents R/W + Pull requests R/W），否则用 `GITHUB_TOKEN` 审批可能不计入 required review。
-   - 仓库需在 Settings → General 打开 **Allow auto-merge**。
-2. **本地兜底**（`tools/autoapprove_qiulin.py`）：维护者机器上跑 `python tools/autoapprove_qiulin.py --interval 120`，用 gh owner 身份审批并用 admin 合并，适合 Actions 未配置或 PR 早于工作流建立的情况。
+1. 跑仓库守卫：`tools/ci_checks.py submission|provenance|secrets`
+2. 检查变更范围：`experiments/<name>/` 必须有 `REPORT.md` + 合法 `results.json`（必填字段、`invalid == 0`、`changed` 为数组）
+3. 拦截越权：非维护者修改 `best/`、`solver/`、`tools/`、`docs/STATE.md`、`docs/LEDGER.md`、`docs/NEGATIVE_RESULTS.md` 直接 request changes
+4. 拦截禁止产物：`.ipynb/.npy/.parquet/.pkl/.log/.jsonl`、凭据文件
+5. 结论：
+   - 全过 → **approve** + 开启 auto-merge（CI guards 全绿后 squash 合并）
+   - 有阻塞项 → **request changes** + 在 review body 列出具体问题
+   - 只有建议项 → approve，建议写进 review body
 
-自动审批只作用于 `Qiulin087` 的 PR；维护者自己的 PR 仍走自批授权（`AGENT_HANDOFF.md` 上一节）。
+**要真正实现"无需人工"**，需要在仓库 Secrets 配 `AUTO_MERGE_TOKEN`（owner 的 fine-grained PAT：Contents R/W + Pull requests R/W），否则 `GITHUB_TOKEN` 的 approve 可能不计入 required review、也没有合并权限（会退化成只留评论）。
+
+维护者本人的 PR 不走这个工作流（GitHub 禁止自批），仍按自批授权合并。
 
 ## 状态同步规则（避免冲突）
 

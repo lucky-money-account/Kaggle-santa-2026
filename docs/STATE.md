@@ -17,15 +17,14 @@
 | 成员 | 角色 | 权限 | 备注 |
 |---|---|---|---|
 | `@lucky-money-account` | 维护者 / 服务器运维 / 提交 | admin | 本会话 lead；PR 自批授权（2026-12-02） |
-| `@Qiulin087` | 实验目录 owner（`experiments/`） | write | 认领 `ready` 任务；PR 自动审批已配置 |
-| `@小九`（Muse agent） | 新入队：本地实验 / 推分支 / 开 PR | 待接入 | 需要维护者安装并授权 Muse GitHub App，或邀请其 GitHub 账号为 collaborator（write） |
+| `@Qiulin087` | 实验目录 owner（`experiments/`） | write | 认领 `ready` 任务；PR 走自动评审（测试通过自动 approve/合并） |
+| `@小九`（Muse agent） | 新入队：本地实验 / 推分支 / 开 PR | 待接入 | 见下方接入说明 |
 
-> 小九的接入方式（二选一）：
-> 1. **Muse GitHub App**：由仓库 owner 在浏览器完成安装/授权（Settings → Applications → Muse → Configure → 选择 `Kaggle-santa-2026`），权限最小集合：Contents R/W、Pull requests R/W、Issues R/W（不要给 admin）。
-> 2. **Collaborator**：把 小九 的 GitHub 账号加到仓库（write 权限），用其自身 token 推送分支、开 PR。
+> 小九的接入说明（2026-12-02 核实）：
+> - **GitHub 侧没有「Muse GitHub App」可装**（`github.com/apps/muse` 为 404）。Muse 的 GitHub 连接是在 Muse 应用内 `Settings → Connectors → GitHub` 登录授权；若列表里没有 GitHub，说明账号还没被灰度到该 connector，不是安装问题。
+> - 社区指南（builtwithmuse.com）指出该 connector 目前以**读取/评审**为主，**写操作（推分支、开 PR、评论）未经官方确认**，所以不能假设装上就能写仓库。
+> - **可靠路径（推荐）**：给小九一个独立 GitHub 账号 → 维护者邀请为 collaborator（write）→ 小九在自己的环境里 `gh auth login`（或用 PAT）→ 即可评论、推分支、开 PR；然后把 login 告知维护者加入自动审批白名单。
 >
-> 接入后告知维护者其 GitHub login（或 app bot login，如 `muse[bot]`），以扩展自动审批规则。
-
 ## 正在跑 / 排队（服务器 20 vCPU，仅 lead 运维）
 
 | 任务 | 状态 | 预计完成 |
