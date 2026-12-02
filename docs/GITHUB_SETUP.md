@@ -17,7 +17,7 @@ REPO=lucky-money-account/Kaggle-santa-2026
 
 本仓库当前选择：**已切换为 public**，分支保护已启用（见下）。
 
-> 注意：仓库公开后，原始程序集 est/submission_best.csv 已从 git 历史中移除（防止其他队伍直接拿去提交）。程序文件在成员本地 / 服务器上，通过私有渠道同步；est/MANIFEST.md 只保留 md5 与总分。
+> 原始程序集 est/submission_best.csv 已按团队决定重新入库（公开可见），方便协作复现；est/MANIFEST.md 记录 md5 与总分用于校验。
 
 ## 1. 分支保护（main）
 
