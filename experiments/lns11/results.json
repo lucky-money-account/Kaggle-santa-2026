@@ -1,0 +1,25 @@
+{
+  "task": "exp-lns11",
+  "solver": "experiments/lns11/lns11_solver.py",
+  "changed": [
+    "EDISC=160/200：锚点构建价格在选择目标中加权（raw 变差，合并变好）",
+    "NODE_TRY=1：锚点构建 vs digits() 用实测长度决定",
+    "三个配置逐题 min 合并"
+  ],
+  "base_total": 294901,
+  "raw_total": 301104,
+  "merged_total": 294452,
+  "scored50_delta_pct": null,
+  "practice_delta_pct": null,
+  "wins": null,
+  "invalid": 0,
+  "runtime_s": 545,
+  "gate_passed": true,
+  "conclusion": "非目标阶段压缩单项有限（锚点池剪枝实测死路、表已达下界），但两个合并期改动净降 449；程序库 294,452",
+  "negative": [
+    "锚点池剪枝/替换（零闲置、单次使用盈亏平衡）",
+    "幂表压缩（已在组合下界）",
+    "post-hoc *1 MOV 消除（0.53%）"
+  ],
+  "submission": "best/submission_best.csv"
+}
