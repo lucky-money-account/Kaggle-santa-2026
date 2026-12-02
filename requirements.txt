@@ -1,0 +1,2 @@
+# dev dependencies for CI/tests; solver code itself is stdlib-only
+pytest>=8.0

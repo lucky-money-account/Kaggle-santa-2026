@@ -19,6 +19,7 @@
 | `@lucky-money-account` | 维护者 / 服务器运维 / 提交 | admin | 本会话 lead；PR 自批授权（2026-12-02） |
 | `@Qiulin087` | 实验目录 owner（`experiments/`） | write | 认领 `ready` 任务；PR 走自动评审（测试通过自动 approve/合并） |
 | `@小九`（Muse agent） | 新入队：本地实验 / 推分支 / 开 PR | 待接入 | 见下方接入说明 |
+| `@待定` | 第三位协作者（实验中） | write | 接入后更新本行：GitHub 用户名、负责方向、CODEOWNERS 路径 |
 
 > 小九的接入说明（2026-12-02 核实）：
 > - **GitHub 侧没有「Muse GitHub App」可装**（`github.com/apps/muse` 为 404）。Muse 的 GitHub 连接是在 Muse 应用内 `Settings → Connectors → GitHub` 登录授权；若列表里没有 GitHub，说明账号还没被灰度到该 connector，不是安装问题。
@@ -29,7 +30,7 @@
 
 | 角色 | 职责 |
 |---|---|
-| 维护者 `@lucky-money-account` | issue 发布与审查、思想交流（在 issue 里给分析/质疑）、**本地测试与云端测试并重**、服务器 sweep 运维、Kaggle 提交 |
+| 维护者 `@lucky-money-account` | issue 发布与审查、思想交流（在 issue 里给分析/质疑）、**本地测试与云端测试并重**、服务器 sweep 运维、Kaggle 提交、计算排期 |
 | 实验 owner `@Qiulin087` / 小九 | `experiments/` 探索与实现、认领 `ready` 任务；独立复验（verifier） |
 
 - **采纳规则**：他人的想法被采纳时必须**标记并告知**——在原 issue/PR 评论"采纳（谁提议、谁落地、进哪个 issue）"，不得静默使用

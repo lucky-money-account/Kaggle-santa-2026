@@ -22,7 +22,7 @@ def parse_manifest(path: pathlib.Path):
     if not path.exists():
         return out
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-        m = re.match(r"^\s*([a-z_]+)\s*:\s*(\S+)\s*$", line)
+        m = re.match(r"^\s*([a-z0-9_]+)\s*:\s*(\S+)\s*$", line)
         if m and m.group(1) in MANIFEST_KEYS:
             out[m.group(1)] = m.group(2)
     return out
