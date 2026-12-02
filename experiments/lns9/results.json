@@ -1,0 +1,25 @@
+{
+  "task": "exp-lns9",
+  "solver": "experiments/lns9/lns9_solver.py",
+  "changed": [
+    "FREE_P: 常驻值（锚点池/幂表/tile/pin）按 0 计价",
+    "LIVE_K=2: 最近两步产出的目标保持活跃",
+    "FREE_TRY=8, NALT=16"
+  ],
+  "base_total": 295181,
+  "raw_total": 301015,
+  "merged_total": 294901,
+  "scored50_delta_pct": -0.56,
+  "practice_delta_pct": -0.46,
+  "wins": 248,
+  "invalid": 0,
+  "runtime_s": 404,
+  "gate_passed": true,
+  "conclusion": "常驻值定价修复带来 raw -1,342；合并后 -280，已作为当前最佳程序库",
+  "negative": [
+    "DIG_TRY>0 更差（局部贪婪扰动寄存器布局）",
+    "DROP_T 零收益",
+    "LIVE_K>=3 更差"
+  ],
+  "submission": "best/submission_best.csv"
+}

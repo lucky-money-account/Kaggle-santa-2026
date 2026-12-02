@@ -34,6 +34,14 @@ python tools/validate_submission.py --submission best/submission_best.csv --data
 cd experiments/lns9 && python lns9_solver.py --selftest
 ```
 
+## 从这里开始（新成员 / 新 agent）
+
+1. [docs/STATE.md](docs/STATE.md) — 团队当前状态（每个会话先读，带时间戳）
+2. [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md) — 任务认领与交接协议
+3. [docs/AGENTS.md](docs/AGENTS.md) — 强制约束（不抄袭 / 不提交 / 不碰凭据）
+4. [docs/PROTOCOL.md](docs/PROTOCOL.md) — 探索 → 放大 → 验证 → 提交
+5. [docs/RESULTS_SCHEMA.md](docs/RESULTS_SCHEMA.md) — 机器可读结果格式
+
 ## 协作入口
 
 新成员先读三份文件，按顺序：

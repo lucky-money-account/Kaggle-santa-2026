@@ -1,0 +1,76 @@
+# AGENT_HANDOFF.md — 智能体交接协议
+
+> 目标：任何 agent（本地探索、服务器运维、评审）在**不读聊天记录**的情况下，能知道现在该做什么、怎么做、做完怎么交接。
+
+## 会话启动清单（按顺序）
+
+1. 读 [`STATE.md`](STATE.md) —— 当前最佳、正在跑的任务、待办队列（带时间戳）
+2. 读 [`NEGATIVE_RESULTS.md`](NEGATIVE_RESULTS.md) —— 别重复已封存的方向
+3. 找一个可认领的任务：`gh issue list --label ready -R lucky-money-account/Kaggle-santa-2026`
+4. 读任务 issue 的 YAML 块，按 `scope` 建分支，开始工作
+5. 读完 [`AGENTS.md`](AGENTS.md) 的红线（不抄袭 / 不提交 / 不碰凭据 / 诚实汇报）
+
+## 任务认领
+
+```bash
+gh issue edit <编号> --add-label claimed --remove-label ready -R <repo>
+gh issue comment <编号> --body "/claim <你的标识> <预计完成时间>" -R <repo>
+```
+
+同一任务只有一个 owner。超过 `deadline` 未交付时，其他 agent 可以接手并在 issue 里说明。
+
+## 任务格式（issue 正文开头的 YAML）
+
+```yaml
+task: exp-lns11
+owner: qiulin
+branch: exp/qiulin/non-target-overhead
+scope: experiments/lns11/
+base: best/submission_best.csv
+gate: scored50 >= 0.2% and practice_regression <= 0.3%
+artifact: experiments/lns11/REPORT.md + experiments/lns11/results.json
+deadline: 2026-12-02T21:00+08:00
+```
+
+- `scope` 之外不写文件（共享文件走 PR 评审）
+- `gate` 是晋级条件，必须逐项验证
+- `artifact` 是交付物，两个文件缺一不可
+
+## 交付物
+
+每个实验目录必须产出：
+
+| 文件 | 读者 | 内容 |
+|---|---|---|
+| `REPORT.md` | 人 | 基线 / 结果 / 校验 / 无效结论 / 复现命令 / 剩余空间 |
+| `results.json` | 机器 | 固定 schema，见 [`RESULTS_SCHEMA.md`](RESULTS_SCHEMA.md) |
+
+然后开 PR（重要更新）或直接 push（简单更新），PR 描述按模板四栏填写并引用 `results.json`。
+
+## 状态同步规则（避免冲突）
+
+| 文件 | 谁能写 |
+|---|---|
+| `docs/STATE.md` | 仅维护者/Curator（单写者） |
+| `docs/NEGATIVE_RESULTS.md`、`docs/LEDGER.md` | 仅 Curator，其他 agent 提 PR |
+| 自己的 `experiments/<name>/` | 该实验 owner |
+| issue 标签 / assignee | 任务 owner 自己 |
+
+禁止：多个 agent 同时改 STATE.md；用 issue 评论当任务状态；在 PR 里讨论方向。
+
+## 阻塞处理
+
+打 `blocked` 标签 + 在 issue 评论写清阻塞原因与需要的资源；同时更新 `STATE.md`（由维护者）或在 PR 描述中说明。
+
+## 交接给下一个 agent 时
+
+在 issue 评论里写三行：交付了什么（PR 链接）、验证结果（数字）、下一步建议（一句话）。不要写长文，详细内容在 REPORT/results.json 里。
+
+## 机器可读的最小集合
+
+一个 agent 只需要读这四个文件就能接手：
+
+1. `docs/STATE.md`
+2. `docs/NEGATIVE_RESULTS.md`
+3. 自己的任务 issue（YAML + 验收标准）
+4. 上一个 agent 的 `results.json`

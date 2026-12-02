@@ -57,6 +57,8 @@ gh pr create --fill --base main
 
 ## 沟通
 
+- 任务认领与状态交接见 [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md)；团队当前状态见 [docs/STATE.md](docs/STATE.md)
+
 - 一个探索方向一个 issue（`explore` 标签），状态变更写 issue 评论，不在 PR 里讨论方向
 - 负面结论必须写进 `docs/NEGATIVE_RESULTS.md` 并附证据链接，否则视为未完成
 - 每周一次 review：更新 `docs/LEDGER.md`、`docs/ROADMAP.md`，封存无效方向
