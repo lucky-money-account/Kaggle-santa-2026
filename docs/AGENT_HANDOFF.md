@@ -57,6 +57,17 @@ deadline: 2026-12-02T21:00+08:00
 - 自批只适用于维护者本人开的 PR；Qiulin087 开的 PR 仍由维护者正常审批（不算自批）。
 - 任何 agent 不得合并自己没有权限的 PR。
 
+## Qiulin087 PR 自动审批（2026-12-02 用户要求）
+
+两条机制并行：
+
+1. **GitHub Actions**（`.github/workflows/auto-approve-qiulin.yml`）：`pull_request_target` 触发，作者是 `Qiulin087` 时自动 approve 并开启 auto-merge（CI guards 全绿后 squash 合并）。
+   - 需要在仓库 Secrets 里加 `AUTO_MERGE_TOKEN`（用户自己的 fine-grained PAT：Contents R/W + Pull requests R/W），否则用 `GITHUB_TOKEN` 审批可能不计入 required review。
+   - 仓库需在 Settings → General 打开 **Allow auto-merge**。
+2. **本地兜底**（`tools/autoapprove_qiulin.py`）：维护者机器上跑 `python tools/autoapprove_qiulin.py --interval 120`，用 gh owner 身份审批并用 admin 合并，适合 Actions 未配置或 PR 早于工作流建立的情况。
+
+自动审批只作用于 `Qiulin087` 的 PR；维护者自己的 PR 仍走自批授权（`AGENT_HANDOFF.md` 上一节）。
+
 ## 状态同步规则（避免冲突）
 
 | 文件 | 谁能写 |

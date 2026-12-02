@@ -1,0 +1,31 @@
+name: auto-approve-qiulin
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-approve:
+    name: 自动审批 Qiulin087 的 PR
+    if: github.event.pull_request.user.login == 'Qiulin087'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 审批并开启自动合并
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "auto-approving PR #$PR from Qiulin087"
+          gh pr review "$PR" --repo "$REPO" --approve             --body "auto-approved: Qiulin087 的 PR（用户 2026-12-02 授权自动审批；CI guards 全绿后自动 squash 合并）"
+          if gh pr merge "$PR" --repo "$REPO" --auto --squash --delete-branch; then
+            echo "auto-merge enabled"
+          else
+            echo "::warning::开启 auto-merge 失败（仓库需打开 Allow auto-merge，或检查 AUTO_MERGE_TOKEN 权限）"
+            exit 1
+          fi
