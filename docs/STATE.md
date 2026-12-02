@@ -44,4 +44,5 @@
 - 服务器访问凭据只在维护者本地（`SECURITY.md`），不入库
 - 服务器任务必须串行排队；单个 sweep ≤500 配置
 - 提交 Kaggle **只能**由维护者用 `best/submission_best.csv` 执行
+- PR 审批：Qiulin087 不可用时维护者可自批合并（用户 2026-12-02 授权，见 `AGENT_HANDOFF.md`）
 - 数据（`data/puzzles.csv`）不入库，各自下载
