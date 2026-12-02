@@ -23,6 +23,20 @@ gh pr create --fill --base main
 
 **禁止直接 push main**；合并后删除远端分支；PR 描述必须填满模板四栏。
 
+## 三人协作模式（2026-12-02 起）
+
+团队将从 1 人 + 2 agent 扩到 3 人协作，为避免互相踩，额外约定：
+
+| 事项 | 规则 |
+|---|---|
+| 工作区 | 每人独立 clone 或 git worktree，**不要共用同一份工作区**（已发生过分支竞争：一次 commit 被带进别人的 PR） |
+| 评审 | 实验/文档 PR 走合规门禁自动批准（快车道）；`solver/`、`tools/`（改已有文件）、`server/`、`best/`、`.github/`、`docs/` 单写文件必须由**非作者的 owner 人工 approve** |
+| 计算 | 服务器单机。需要跑 ≥100 配置的 sweep 或全量任务 → 开 `compute` issue（模板：`.github/ISSUE_TEMPLATE/compute.md`），由维护者排期；同时最多 1 个长任务在跑 |
+| 状态 | `docs/STATE.md` 单写者（维护者），每天早晚各更新一次；其他人把进展写在自己的 issue/PR 里 |
+| PR | 每人同时最多 1 个 open PR；分支寿命 ≤3 天；一次 PR 只做一件事 |
+| 讨论 | 方向、假设、质疑放 issue；PR 只留流程信息（自批说明、合并记录） |
+| 任务 | `gh issue list --label ready` 认领，认领后加 `claimed` 标签并评论 `/claim <标识> <预计完成>` |
+
 ## 分支模型
 
 | 分支 | 用途 | 谁能推 |

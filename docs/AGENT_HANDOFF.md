@@ -9,6 +9,16 @@
 - 注意：GitHub 侧不存在「Muse GitHub App」（`github.com/apps/muse` 404）；Muse 的 GitHub 能力是 Muse 应用内的 connector，且写操作未经验证
 - 接入后把 login 告诉维护者，加入 `.github/workflows/auto-approve-qiulin.yml` 的自动审批名单
 
+## 新成员接入清单（三人协作版）
+
+1. 被邀请为 collaborator（write）；跑 `gh auth status` 确认登录自己的账号
+2. 独立 clone（不要共用别人的工作区），`git checkout -b exp/<你>/<主题>`
+3. 按顺序读：`docs/STATE.md` → `docs/AGENT_HANDOFF.md` → `docs/NEGATIVE_RESULTS.md` → `docs/ROADMAP.md`
+4. 在 `docs/STATE.md` 的「团队成员」表里登记（维护者更新）或在本 issue 说明自己的 GitHub 用户名与负责方向
+5. 认领第一个 `ready` issue（`gh issue list --label ready`），评论 `/claim`，然后开分支实现
+6. 交付：`experiments/<name>/REPORT.md` + `results.json` + PR；PR 等合规门禁与评审
+7. 需要服务器算力：开 `compute` issue，由维护者排期
+
 ## 会话启动清单（按顺序）
 
 1. 读 [`STATE.md`](STATE.md) —— 当前最佳、正在跑的任务、待办队列（带时间戳）
