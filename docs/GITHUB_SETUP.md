@@ -15,7 +15,9 @@ REPO=lucky-money-account/Kaggle-santa-2026
 2. 把仓库改成 public：免费可用，但会公开全部策略与代码（比赛允许公开代码，但等于把方案送给对手）
 3. 保持私有并接受软约束：CI 仍会跑、PR 模板仍在、CODEOWNERS 仍可评审，但 GitHub 不会阻止直接 push。此时靠 CONTRIBUTING.md 的约定 + 合并前人工确认 CI 绿
 
-本仓库当前选择：**保持私有 + 软约束**（如需强制保护请升级 Pro）。
+本仓库当前选择：**已切换为 public**，分支保护已启用（见下）。
+
+> 注意：仓库公开后，原始程序集 est/submission_best.csv 已从 git 历史中移除（防止其他队伍直接拿去提交）。程序文件在成员本地 / 服务器上，通过私有渠道同步；est/MANIFEST.md 只保留 md5 与总分。
 
 ## 1. 分支保护（main）
 
