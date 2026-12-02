@@ -61,11 +61,20 @@ def main():
         if p.name in FORBIDDEN_NAMES or p.suffix.lower() in (".pem", ".key"):
             blockers.append(f"禁止提交的凭据/密钥文件：`{f}`")
 
-    # 3) scope guard: non-maintainers may not touch shared/protected paths
+    # 3) scope guard: non-maintainers may not touch shared/protected paths.
+    #    Exception: they MAY add new files under tools/ (tasks often need new tooling,
+    #    e.g. issue #16 asked for tools/verify_submission.py); modifying existing tools
+    #    is still blocked because the guards execute from the PR branch.
     if author and author != MAINTAINER:
         for f in files:
-            if f.startswith(PROTECTED_PREFIX) or f in PROTECTED_FILES:
+            if f in PROTECTED_FILES or f.startswith("best/") or f.startswith("solver/"):
                 blockers.append(f"越权修改 `{f}`（该路径仅维护者或 Curator 可改）")
+            elif f.startswith("tools/"):
+                rc, _ = run(["git", "cat-file", "-e", f"origin/{base}:{f}"])
+                if rc == 0:
+                    blockers.append(f"越权修改已存在的工具 `{f}`（非维护者只能新增工具文件）")
+                else:
+                    warnings.append(f"新增工具文件 `{f}`（允许，合并后由维护者检查是否接入 CI）")
 
     # 4) exploration deliverables: WARN only, never block a PR
     exp_dirs = sorted({f.split("/")[1] for f in files
