@@ -71,13 +71,13 @@ deadline: 2026-12-02T21:00+08:00
 1. 跑仓库守卫：`tools/ci_checks.py submission|provenance|secrets`
 2. 检查变更范围：`experiments/<name>/` 必须有 `REPORT.md` + 合法 `results.json`（必填字段、`invalid == 0`、`changed` 为数组）
 3. 拦截越权：非维护者修改 `best/`、`solver/`、`tools/`、`docs/STATE.md`、`docs/LEDGER.md`、`docs/NEGATIVE_RESULTS.md` 直接 request changes
-4. 拦截禁止产物：`.ipynb/.npy/.parquet/.pkl/.log/.jsonl`、凭据文件
+4. 拦截禁止产物：notebook / 二进制产物 / 日志类文件（见 `AGENTS.md` 红线）、凭据文件
 5. 结论：
    - 全过 → **approve** + 开启 auto-merge（CI guards 全绿后 squash 合并）
    - 有阻塞项 → **request changes** + 在 review body 列出具体问题
    - 只有建议项 → approve，建议写进 review body
 
-**要真正实现"无需人工"**，需要在仓库 Secrets 配 `AUTO_MERGE_TOKEN`（owner 的 fine-grained PAT：Contents R/W + Pull requests R/W），否则 `GITHUB_TOKEN` 的 approve 可能不计入 required review、也没有合并权限（会退化成只留评论）。
+**要真正实现「无需人工」**，需要在仓库 Secrets 配 `AUTO_MERGE_TOKEN`（owner 的 fine-grained PAT：Contents R/W + Pull requests R/W），否则 `GITHUB_TOKEN` 的 approve 可能不计入 required review、也没有合并权限（会退化成只留评论）。
 
 维护者本人的 PR 不走这个工作流（GitHub 禁止自批），仍按自批授权合并。
 

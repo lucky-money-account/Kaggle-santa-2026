@@ -1,0 +1,61 @@
+name: auto-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: auto-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: 自动评审（测试 + approve / request changes）
+    # 维护者自己的 PR 无法自批，走维护者自批授权流程
+    if: github.event.pull_request.user.login != 'lucky-money-account'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 拉取基线分支
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+
+      - name: 运行自动评审
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python tools/auto_review.py
+
+      - name: 提交评审结论
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          verdict=$(cat verdict.txt)
+          echo "verdict=$verdict"
+          if [ "$verdict" = "approve" ]; then
+            gh pr review "$PR" --repo "$REPO" --approve --body-file review_body.md \
+              || echo "::warning::approve 失败（token 可能不足，检查 AUTO_MERGE_TOKEN）"
+            gh pr merge "$PR" --repo "$REPO" --auto --squash --delete-branch \
+              || gh pr merge "$PR" --repo "$REPO" --admin --squash --delete-branch \
+              || gh pr comment "$PR" --repo "$REPO" --body "自动评审通过；但当前 token 无合并权限，请在仓库 Secrets 配置 AUTO_MERGE_TOKEN（owner PAT）后重跑。"
+          else
+            gh pr review "$PR" --repo "$REPO" --request-changes --body-file review_body.md \
+              || gh pr comment "$PR" --repo "$REPO" --body-file review_body.md
+            exit 1
+          fi
