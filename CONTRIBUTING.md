@@ -1,5 +1,28 @@
 # 贡献指南（人类与 AI agent 通用）
 
+## 流程分级（现行策略）
+
+| 类别 | 例子 | 要求 |
+|---|---|---|
+| **重要更新** | 最佳分数变化（est/ 与 docs/LEDGER.md）、协议/约束文件、核心求解器（solver/）、提交操作 | **必须** 新分支 + PR + 1 人批准 + CI 绿 |
+| 简单更新 | 错别字、小幅文档补充、实验报告补记、issue 标签 | 维护者可直接 push main（仍需 CI 绿） |
+
+判断标准：会改变团队当前最佳成绩、提交内容或协作规则的是重要更新；其他都算简单更新。
+
+## 标准工作流（必须）
+
+`ash
+git checkout main && git pull
+git checkout -b exp/<你的名字>/<主题>
+# ... 写代码/文档 ...
+git add -A && git commit -m "[exp] 一句话描述"
+git push -u origin HEAD
+gh pr create --fill --base main
+# 等 CI 三个检查变绿 + 另一个人 Approve，再合并
+`
+
+**禁止直接 push main**；合并后删除远端分支；PR 描述必须填满模板四栏。
+
 ## 分支模型
 
 | 分支 | 用途 | 谁能推 |
