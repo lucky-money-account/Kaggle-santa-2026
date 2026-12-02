@@ -1,0 +1,41 @@
+name: guards
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  submission-integrity:
+    name: 提交完整性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验 best/submission_best.csv 与 MANIFEST 一致
+        run: python tools/ci_checks.py submission --repo .
+
+  provenance-audit:
+    name: 溯源审计
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 每个实验必须有 REPORT.md，且不得引用外部程序
+        run: python tools/ci_checks.py provenance --repo .
+
+  secrets-scan:
+    name: 密钥扫描
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 扫描凭据与违禁文件
+        run: python tools/ci_checks.py secrets --repo .

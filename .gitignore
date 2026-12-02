@@ -1,0 +1,35 @@
+# 数据与产物
+
+data/
+!data/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行产物
+*.jsonl
+*.log
+logs/
+tmp/
+runs/
+sweep*/
+_exp_*/eval_*.json
+
+# 提交候选（只有 best/ 里的文件允许入库）
+submission_*.csv
+best/submission_best.csv
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 凭据（永远不要提交）
+kaggle.json
+*.pem
+*.key
+*_ssh/

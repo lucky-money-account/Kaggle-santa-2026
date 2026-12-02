@@ -1,0 +1,16 @@
+# CODEOWNERS — 目录领地（邀请新成员后请更新为对应 GitHub 用户名）
+# 规则：每个目录只有一个 owner；PR 只能改自己目录 + 受限公共文件。
+
+*                       @lucky-money-account
+
+/solver/                @lucky-money-account
+/tools/                 @lucky-money-account
+/server/                @lucky-money-account
+/docs/                  @lucky-money-account
+/.github/               @lucky-money-account
+/best/                  @lucky-money-account
+
+# 实验目录：每个实验一个 owner（新增实验时在此加一行）
+/experiments/lns7/      @lucky-money-account
+/experiments/lns8/      @lucky-money-account
+/experiments/lns9/      @lucky-money-account

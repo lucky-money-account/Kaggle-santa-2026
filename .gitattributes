@@ -1,0 +1,13 @@
+# 文本文件统一 LF，避免 Windows/Linux 差异
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.csv text eol=lf
+
+# 二进制/不可 diff 的产物
+*.png binary
+*.zip binary
